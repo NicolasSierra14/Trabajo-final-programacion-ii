@@ -101,6 +101,7 @@ func _physics_process(delta):
 func Muerte():
 	if muerto: return
 	muerto = true
+	$AnimatedSprite2D.visible = false
 	pantalla_muerte_animacion.play("Morir")
 	await get_tree().create_timer(5).timeout
 	get_tree().reload_current_scene()

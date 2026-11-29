@@ -77,6 +77,9 @@ one_shot = true
 
 [node name="Pantalla_Muerte" parent="." unique_id=1461750244 instance=ExtResource("4_uy4wg")]
 
+[node name="Label" parent="Pantalla_Muerte" index="1" unique_id=721892732]
+text = "FIN DEL JUEGO"
+
 [node name="Lanzar_Pocion_Sonido" type="AudioStreamPlayer" parent="." unique_id=517127659]
 stream = ExtResource("8_hnsjt")
 
