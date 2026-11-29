@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brdq6o1njpvw2"
+path="res://.godot/imported/saltar_player.mp3-27453f24b4bacabefcce32e2cd028234.mp3str"
+
+[deps]
+
+source_file="res://Componentes/Musicas y Sonidos/Player/saltar_player.mp3"
+dest_files=["res://.godot/imported/saltar_player.mp3-27453f24b4bacabefcce32e2cd028234.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b162p781b6a77"
+path="res://.godot/imported/lanzamiento_pocion.mp3-868fa230f3137bc18ca958a5edac83d9.mp3str"
+
+[deps]
+
+source_file="res://Componentes/Musicas y Sonidos/Player/lanzamiento_pocion.mp3"
+dest_files=["res://.godot/imported/lanzamiento_pocion.mp3-868fa230f3137bc18ca958a5edac83d9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

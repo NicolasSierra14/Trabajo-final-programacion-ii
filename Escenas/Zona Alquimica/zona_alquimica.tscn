@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://buh717gwsyaa3" path="res://Escenas/Zona Alquimica/zona_alquimica.gd" id="1_1jgua"]
 [ext_resource type="Texture2D" uid="uid://plw7d1fjp20k" path="res://Componentes/Sprites/Zona Alquimia/Zona Pociones.png" id="2_88lcd"]
+[ext_resource type="AudioStream" uid="uid://bkss55c05ixpt" path="res://Componentes/Musicas y Sonidos/Zona Alquimica/zona_alquimica_completada.mp3" id="3_sl11k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sl11k"]
 animations = [{
@@ -42,3 +43,7 @@ offset_bottom = 62.0
 bbcode_enabled = true
 text = "[color=red]O[/color]"
 fit_content = true
+
+[node name="Zona_Completada" type="AudioStreamPlayer" parent="." unique_id=1656748165]
+stream = ExtResource("3_sl11k")
+bus = &"SFX"

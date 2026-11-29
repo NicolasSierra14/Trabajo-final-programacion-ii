@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dg88mrummx5er" path="res://Componentes/Sprites/Pociones/tile_7_0.png" id="5_3kyll"]
 [ext_resource type="Texture2D" uid="uid://8ribcobhjgqy" path="res://Componentes/Sprites/Pociones/tile_8_9.png" id="6_wkp77"]
 [ext_resource type="Texture2D" uid="uid://b0phcpbahmumn" path="res://Componentes/Sprites/Pociones/tile_8_6.png" id="7_py0ac"]
+[ext_resource type="AudioStream" uid="uid://cmv1kgcgcm0ui" path="res://Componentes/Musicas y Sonidos/Pocion/pocion_colision.mp3" id="8_rve7c"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i3th5"]
 animations = [{
@@ -86,3 +87,6 @@ shape = SubResource("CircleShape2D_i3th5")
 texture_filter = 2
 shape = SubResource("CircleShape2D_w44ti")
 debug_color = Color(1, 0.023529412, 0.17254902, 0.41960785)
+
+[node name="Audio_Pocion_Colision" type="AudioStreamPlayer2D" parent="." unique_id=1304642361]
+stream = ExtResource("8_rve7c")

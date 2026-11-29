@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dnv4kivasiitk" path="res://Componentes/Sprites/Player/Cientifico_Caminando_2.png" id="3_hnsjt"]
 [ext_resource type="PackedScene" uid="uid://d2piji68jrv8" path="res://Escenas/Muerte/pantalla_muerte.tscn" id="4_uy4wg"]
 [ext_resource type="Texture2D" uid="uid://xln4wgordyec" path="res://Componentes/Sprites/Player/Cientifico_Saltando.png" id="5_mb6ac"]
+[ext_resource type="AudioStream" uid="uid://b162p781b6a77" path="res://Componentes/Musicas y Sonidos/Player/lanzamiento_pocion.mp3" id="8_hnsjt"]
+[ext_resource type="AudioStream" uid="uid://brdq6o1njpvw2" path="res://Componentes/Musicas y Sonidos/Player/saltar_player.mp3" id="9_mb6ac"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qgqwx"]
 animations = [{
@@ -74,6 +76,12 @@ one_shot = true
 [node name="HUD" parent="HUD" unique_id=1701087861 instance=ExtResource("3_615n7")]
 
 [node name="Pantalla_Muerte" parent="." unique_id=1461750244 instance=ExtResource("4_uy4wg")]
+
+[node name="Lanzar_Pocion_Sonido" type="AudioStreamPlayer" parent="." unique_id=517127659]
+stream = ExtResource("8_hnsjt")
+
+[node name="Saltar_Player" type="AudioStreamPlayer" parent="." unique_id=1110478079]
+stream = ExtResource("9_mb6ac")
 
 [connection signal="timeout" from="Cooldown_player" to="." method="_on_cooldown_player_timeout"]
 

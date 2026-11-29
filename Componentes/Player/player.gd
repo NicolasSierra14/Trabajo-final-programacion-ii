@@ -51,6 +51,12 @@ var muerto : bool = false
 ## Variable que toma la direccion de la pocion con respecto al Player.
 var ultimo_sentido_pocion : float = 1.0
 
+## Variable que guarda el sonido de lanzar la pocion.
+@onready var audio_lanzar_pocion : AudioStreamPlayer = $Lanzar_Pocion_Sonido
+
+## Variable que guarda el sonido del salto del Player.
+@onready var audio_saltar_player : AudioStreamPlayer = $Saltar_Player
+
 ## Bucle de físicas principal del personaje
 func _physics_process(delta):
 	if muerto: return
@@ -60,9 +66,10 @@ func _physics_process(delta):
 		ultimo_sentido_pocion = sign(direccion_x)
 	
 	
+	
 	if is_on_floor() and Input.is_action_just_pressed("Saltar"):
 		velocity.y = -impulso_salto # Impulso inicial hacia arriba
-		
+		audio_saltar_player.play()
 	
 	super._physics_process(delta)
 	actualizar_animacion(direccion_x)
@@ -177,6 +184,7 @@ func lanzar_pocion():
 			instancia.lanzada = true
 			instancia.reparent(get_tree().current_scene)
 			instancia.movimiento_pocion()
+			audio_lanzar_pocion.play()
 
 
 ## Función conectada a la señal de fin de tiempo del temporizador de recarga.

@@ -20,6 +20,8 @@ var completada : bool = false
 ## Referencia al nodo del jugador (Player) cuando entra al área, utilizada para modificar sus permisos de mezcla.
 var jugador : Player
 
+## Variable que guarda el sonidio al completar una zona alquimica.
+@onready var audio_completada_zona : AudioStreamPlayer = $Zona_Completada
 
 ## Configura los estados iniciales de la zona al entrar en ejecución.
 func _ready():
@@ -129,4 +131,8 @@ func completar_zona():
 	
 	if label_combinacion:
 		label_combinacion.text = "¡COMPLETO!"
-		queue_free()
+	
+	if audio_completada_zona and audio_completada_zona.stream:
+		audio_completada_zona.play()
+		await audio_completada_zona.finished
+	queue_free()

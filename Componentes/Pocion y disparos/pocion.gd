@@ -29,6 +29,9 @@ var velocidad_inicial_vertical : float = -150.0
 ## Control que indica si la poción se encuentra actualmente en vuelo activo o si aún permanece sujeta en la mano del jugador.
 var lanzada : bool = false
 
+## Variable que guarda el sonido de la pocion al colisionar con alguno enemigo o objetos del mapa.
+@onready var audio_pocion_colision : AudioStreamPlayer2D = $Audio_Pocion_Colision
+
 ## Bucle de actualización de física y detección continua de colisiones de la poción.
 func _physics_process(delta):
 	actualizar_visual_pocion()

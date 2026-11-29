@@ -14,6 +14,8 @@ class_name Enemigo_Rojo
 ## Nodo temporizador que controla la cadencia o intervalo entre ráfagas continuas de disparos mientras el objetivo permanezca en la zona de ataque.
 @export var timepo_de_disparo : Timer
 
+@onready var audio_disparo_rojo : AudioStreamPlayer = $Disparo_enemigo_rojo
+
 ## Configura el estado inicial del enemigo al entrar al árbol de escenas.
 func _ready():
 	color_enemigo = "Rojo"
@@ -44,6 +46,7 @@ func crear_bala (dir: Vector2):
 	bala_enemigo_rojo.position = position
 	bala_enemigo_rojo.direccion = direccion
 	animated_sprite.play("disparo")
+	audio_disparo_rojo.play()
 
 ## Señal recibida cuando un cuerpo entra en el Area2D de visión.
 func _on_area_de_vision_body_entered(body):
