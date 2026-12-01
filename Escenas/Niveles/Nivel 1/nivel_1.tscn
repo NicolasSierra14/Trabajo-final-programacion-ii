@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://c0aiih0f4e44m" path="res://Componentes/Texturas/TileMap/Grassland_Terrain_47Tiles.png" id="11_lws0l"]
 [ext_resource type="PackedScene" uid="uid://cbrt7ybhbhlpt" path="res://Componentes/Puerta Final/puerta_final_nivel.tscn" id="12_eq774"]
 [ext_resource type="AudioStream" uid="uid://db2av4ioxvpic" path="res://Componentes/Musicas y Sonidos/Musica Nivel/musica_nivel.mp3" id="13_mqndj"]
+[ext_resource type="Texture2D" uid="uid://ckpwk46k0qu0f" path="res://Componentes/Sprites/Carteles/Cartel_Instrucciones_Pociones_1.png" id="14_hkyh3"]
+[ext_resource type="Texture2D" uid="uid://cqe5hx0sku0ow" path="res://Componentes/Sprites/Carteles/Cartel_Lanzar_Pocion.png" id="15_c226t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3c2k2"]
 texture = ExtResource("3_hkyh3")
@@ -323,9 +325,21 @@ tile_map_data = PackedByteArray("AADz/yAAAAAEAAIAAAD0/yAAAAAFAAIAAAD1/yAAAAABAAE
 tile_set = SubResource("TileSet_lswwr")
 
 [node name="Puerta_final_nivel" parent="." unique_id=1827256270 instance=ExtResource("12_eq774")]
-position = Vector2(1111, 465)
+position = Vector2(1464, 465)
 
 [node name="Musica_Nivel" type="AudioStreamPlayer" parent="." unique_id=1260082747]
 stream = ExtResource("13_mqndj")
 autoplay = true
 parameters/looping = false
+
+[node name="CartelInstruccionesPociones1" type="Sprite2D" parent="." unique_id=1903335835]
+z_index = -1
+position = Vector2(-298, 460)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("14_hkyh3")
+
+[node name="CartelLanzarPocion" type="Sprite2D" parent="." unique_id=66107933]
+z_index = -1
+position = Vector2(-117, 443)
+scale = Vector2(0.048, 0.048)
+texture = ExtResource("15_c226t")
