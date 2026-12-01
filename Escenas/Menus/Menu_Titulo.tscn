@@ -73,7 +73,6 @@ layout_mode = 2
 text = "Salir"
 
 [node name="Texto_Copyrigth" type="Label" parent="." unique_id=1570283907]
-modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
