@@ -44,7 +44,6 @@ func _physics_process(delta):
 	for body in area.get_overlapping_bodies():
 		if body is StaticBody2D or body is TileMapLayer:
 			queue_free()
-			
 	# Si el cuerpo detectado es un Enemigo, comprueba si body.color_enemigo == tipo_color. De coincidir, aplica body.daño_recibido_enemigo(daño_pocion) para restarle salud. Finalmente, invoca queue_free() para eliminar el proyectil tras el impacto.
 		if body is Enemigo:
 			if body.color_enemigo == tipo_color:

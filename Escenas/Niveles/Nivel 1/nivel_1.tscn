@@ -330,6 +330,7 @@ position = Vector2(1464, 465)
 [node name="Musica_Nivel" type="AudioStreamPlayer" parent="." unique_id=1260082747]
 stream = ExtResource("13_mqndj")
 autoplay = true
+bus = &"Niveles"
 parameters/looping = false
 
 [node name="CartelInstruccionesPociones1" type="Sprite2D" parent="." unique_id=1903335835]
