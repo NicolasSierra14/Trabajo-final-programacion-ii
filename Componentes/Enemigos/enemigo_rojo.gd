@@ -14,6 +14,7 @@ class_name Enemigo_Rojo
 ## Nodo temporizador que controla la cadencia o intervalo entre ráfagas continuas de disparos mientras el objetivo permanezca en la zona de ataque.
 @export var timepo_de_disparo : Timer
 
+## Variable que guarda el sonido del disparo del enemigo rojo.
 @onready var audio_disparo_rojo : AudioStreamPlayer = $Disparo_enemigo_rojo
 
 ## Configura el estado inicial del enemigo al entrar al árbol de escenas.
