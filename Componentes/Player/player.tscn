@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://xln4wgordyec" path="res://Componentes/Sprites/Player/Cientifico_Saltando.png" id="5_mb6ac"]
 [ext_resource type="AudioStream" uid="uid://b162p781b6a77" path="res://Componentes/Musicas y Sonidos/Player/lanzamiento_pocion.mp3" id="8_hnsjt"]
 [ext_resource type="AudioStream" uid="uid://brdq6o1njpvw2" path="res://Componentes/Musicas y Sonidos/Player/saltar_player.mp3" id="9_mb6ac"]
+[ext_resource type="AudioStream" uid="uid://61qx5a03f5x" path="res://Componentes/Musicas y Sonidos/Player/golpe_a_cientifico.mp3" id="10_6fq85"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qgqwx"]
 animations = [{
@@ -72,6 +73,7 @@ shape = SubResource("CapsuleShape2D_0iptp")
 one_shot = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=358338125]
+visible = false
 
 [node name="HUD" parent="HUD" unique_id=1701087861 instance=ExtResource("3_615n7")]
 
@@ -85,6 +87,10 @@ stream = ExtResource("8_hnsjt")
 
 [node name="Saltar_Player" type="AudioStreamPlayer" parent="." unique_id=1110478079]
 stream = ExtResource("9_mb6ac")
+
+[node name="Danio_Cientifico" type="AudioStreamPlayer" parent="." unique_id=1910795761]
+stream = ExtResource("10_6fq85")
+volume_db = 10.0
 
 [connection signal="timeout" from="Cooldown_player" to="." method="_on_cooldown_player_timeout"]
 

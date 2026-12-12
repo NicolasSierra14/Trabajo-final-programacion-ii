@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://61qx5a03f5x"
+path="res://.godot/imported/golpe_a_cientifico.mp3-7333ca91de6c7d8af1b19ae022ce8e4b.mp3str"
+
+[deps]
+
+source_file="res://Componentes/Musicas y Sonidos/Player/golpe_a_cientifico.mp3"
+dest_files=["res://.godot/imported/golpe_a_cientifico.mp3-7333ca91de6c7d8af1b19ae022ce8e4b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

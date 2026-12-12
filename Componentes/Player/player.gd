@@ -57,6 +57,9 @@ var ultimo_sentido_pocion : float = 1.0
 ## Variable que guarda el sonido del salto del Player.
 @onready var audio_saltar_player : AudioStreamPlayer = $Saltar_Player
 
+## Variable que guarda el sonido cuando recibe dañio el Player.
+@onready var audio_danio_cientifico : AudioStreamPlayer = $Danio_Cientifico
+
 ## Bucle de físicas principal del personaje
 func _physics_process(delta):
 	if muerto: return
@@ -85,6 +88,7 @@ func _physics_process(delta):
 			recibir_danio_por_enemigo()
 			break
 	
+	
 	hud.barra_vida.value = vida
 	
 	
@@ -109,6 +113,7 @@ func Muerte():
 
 ## Le resta vida al Player cuando detecta colision con la clase Enemigo.
 func recibir_danio_por_enemigo():
+	audio_danio_cientifico.play()
 	puede_recibir_danio = false
 	vida -= danio_por_contacto
 	print("¡El jugador recibió daño! Vida restante: ", vida)
