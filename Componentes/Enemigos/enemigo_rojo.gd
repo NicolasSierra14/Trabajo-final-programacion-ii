@@ -62,6 +62,6 @@ func _on_tiempo_de_disparo_timeout():
 	crear_bala(direccion)
 
 ## Señal que detecta que si el Player salio del area de vision del enemigo, deja de disparar.
-func _on_area_de_vision_body_shape_exited(body_rid, body, body_shape_index, local_shape_index):
+func _on_area_de_vision_body_shape_exited(body_rid, body, body_shape_index, local_shape_index): #Detecta cualquier tipo de salida del cuerpo del Player para evitar problemas de detección
 	timepo_de_disparo.stop()
 	animated_sprite.play("quieto")
