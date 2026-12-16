@@ -73,7 +73,6 @@ shape = SubResource("CapsuleShape2D_0iptp")
 one_shot = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=358338125]
-visible = false
 
 [node name="HUD" parent="HUD" unique_id=1701087861 instance=ExtResource("3_615n7")]
 

@@ -27,7 +27,7 @@ var jugador : Player
 func _ready():
 	if not body_entered.is_connected(_on_body_entered): #Conecta la deteccion del el Player entro a la zona.
 		body_entered.connect(_on_body_entered)
-	if not body_exited.is_connected(_on_body_exited): #Conecta la deteccion del Players alio a la zona.
+	if not body_exited.is_connected(_on_body_exited): #Conecta la deteccion del Player si salio de la zona.
 		body_exited.connect(_on_body_exited)
 	
 	generar_combinacion_azar() 
@@ -47,12 +47,12 @@ func actualizar_interfaz():
 	if not label_combinacion: 
 		return
 	
-	var texto_restante : String = "" 
+	var texto_restante : String = "" # Acumula el texto con los íconos de las pociones que faltan.
 	var desde_indice = secuencia_ingresada.size() #Guarda en una variable cuántas teclas lleva presionadas y acertadas el jugador hasta el momento.
 
 	
 	
-	# Recorre desde el dígito que toca presionar hasta el final
+	# # Recorre desde la poción que toca ahora hasta el final de la secuencia objetivo y arma el texto con etiquetas para mostrar en el label solo los íconos las pociones que faltan (1, 2 o 3).
 	for i in range(desde_indice, secuencia_objetivo.size()): #Dibuja la secuencia de las pociones en la Zona Alquimica.
 		match secuencia_objetivo[i]:
 			1:
@@ -91,8 +91,8 @@ func _input(event):
 	if not jugador_adentro or completada:
 		return
 	
-	if event is InputEventKey and event.is_pressed() and not event.is_echo():
-		var tecla_presionada : int = 0
+	if event is InputEventKey and event.is_pressed() and not event.is_echo(): #Filtra solo las pulsaciones de teclas, evitando el mantener la tecla precionada.
+		var tecla_presionada : int = 0 # Guarda qué número de tecla se presionó
 		
 		if event.keycode == KEY_1:
 			tecla_presionada = 1
@@ -101,12 +101,13 @@ func _input(event):
 		elif event.keycode == KEY_3:
 			tecla_presionada = 3
 		
-		if tecla_presionada != 0:
+		
+		if tecla_presionada != 0: #Si se presionó una tecla válida, envía ese número para validar la secuencia.
 			procesar_tecla(tecla_presionada)
 
 ## Evalúa el dígito introducido frente a la secuencia esperada.
 func procesar_tecla(tecla: int):
-	secuencia_ingresada.append(tecla)
+	secuencia_ingresada.append(tecla) # Agrega la tecla ingresada por el jugador.
 	var indice_actual = secuencia_ingresada.size() - 1 #Calcula la posición exacta del último número que se acaba de ingresar, restándole 1 al tamaño total del Array.
 	
 	# Si falla la tecla, se reinicia la entrada y reaparece el código completo
@@ -118,7 +119,7 @@ func procesar_tecla(tecla: int):
 	# Tecla correcta: borra el número acertado mostrando solo los restantes
 	actualizar_interfaz()
 	
-	# Si se ingresaron los 5 números
+	# Si se ingresaron los 5 números correctamente.
 	if secuencia_ingresada.size() == secuencia_objetivo.size():
 		completar_zona()
 		VariablesGlobales.cantidad_zona_alquimica_necesarias += 1

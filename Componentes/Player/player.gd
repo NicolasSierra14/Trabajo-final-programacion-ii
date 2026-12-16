@@ -48,7 +48,7 @@ var muerto : bool = false
 ## Variable que guarda la animacion del PLayer.
 @onready var animacion_player : AnimatedSprite2D = $AnimatedSprite2D 
 
-## Variable que toma la direccion de la pocion con respecto al Player.
+## Variable que toma la ultima direccion del Player para darle su misma direccion a la pocion.
 var ultimo_sentido_pocion : float = 1.0
 
 ## Variable que guarda el sonido de lanzar la pocion.
@@ -66,7 +66,7 @@ func _physics_process(delta):
 	var direccion_x = Input.get_axis("Izquierda", "Derecha")
 	direccion = Vector2(direccion_x, 0)
 	if direccion_x != 0:
-		ultimo_sentido_pocion = sign(direccion_x)
+		ultimo_sentido_pocion = sign(direccion_x) # sign devuelve la dirección: 1 si es positiva, -1 si es negativa y 0 si está quieto, para evitar cualquier problema en la dirección de la poción.
 	
 	
 	
